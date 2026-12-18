@@ -1,0 +1,27 @@
+name: Hello runner
+
+on: push
+#..
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Who and where am I
+        run: |
+          echo "OS: $RUNNER_OS"
+          echo "User: $(whoami)"
+          echo "Dir: $(pwd)"
+          grep PRETTY_NAME /etc/os-release
+          echo "CPUs: $(nproc)"
+
+      - name: Workspace before checkout
+        run: ls -la
+
+      - name: Check out the repo
+        uses: actions/checkout@v5
+
+      - name: Workspace after checkout
+        run: ls
+
+      - name: Run the app
+        run: python3 app.py
