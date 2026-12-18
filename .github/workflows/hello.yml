@@ -25,3 +25,13 @@ jobs:
 
       - name: Run the app
         run: python3 app.py
+  writer:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "built by writer" > /tmp/marker.txt
+      - run: cat /tmp/marker.txt
+
+  reader:
+    runs-on: ubuntu-latest
+    steps:
+      - run: cat /tmp/marker.txt
